@@ -15,5 +15,5 @@ Follow `AGENTS.md` → "Rules for editing this repo".
 - `CONFIG_*` belongs in `eyelash_corne.conf`; it applies to both halves.
   Use `&rgb_ug RGB_ON` / `RGB_OFF` — never `&ext_power EP_*`.
 - Don't rename the `.keymap` / `.conf` files.
-  Don't bump `west.yml` revisions (the ZMK fork is `v0.3-branch+dya` and must match the shield module).
+  Don't bump `west.yml` revisions (the ZMK fork is `main+dya` — the ZMK 4.1 DYA stack — and must match the shield module).
 - After editing, update `README.md` layer diagrams and the keymap header comment.

@@ -59,7 +59,7 @@ These are the known mismatches between the docs (default firmware) and this repo
 - **Flashing**: data USB cable, double-tap reset < 0.5 s, drag one `.uf2` onto `nicenano`, never delete files.
 - **Wrong layer** after editing: layer indexes are **positional** in the `keymap { }` node — recount after inserting/removing a layer node.
 - **Space becomes a layer mid-word**: hold-tap mis-detection — raise `require-prior-idle-ms` (the repo's home mods are at 175 ms and the thumb layer-taps at the 150 ms floor, all with `balanced` + `hold-trigger-on-release`; don't switch them to `tap-preferred`, see `docs/user-preference/typing-profile.md` if present).
-- **Local build** (`build-and-flash.md`) uses `corne_*` shields — substitute `eyelash_corne_left` / `eyelash_corne_right` and board `nice_nano_v2`, and only after asking the user.
+- **Local build** (`build-and-flash.md`) uses `corne_*` shields — substitute `eyelash_corne_left` / `eyelash_corne_right` and board `nice_nano//zmk` (hwmv2 name for nice!nano v2), and only after asking the user.
 
 ## 5. After looking something up
 

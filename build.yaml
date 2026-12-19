@@ -8,15 +8,17 @@
 #
 # Flash the _left firmware to the left half and the _right firmware to the
 # right half. `settings_reset` is only needed when re-pairing the halves.
+# Zephyr 4.1 / ZMK's hardware model v2 names the nice!nano v2 board target
+# `nice_nano//zmk` (default revision 2.0.0), not `nice_nano_v2`.
 include:
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: eyelash_corne_right nice_view
     artifact-name: eyelash_corne_right
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: eyelash_corne_left nice_view
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
     artifact-name: eyelash_corne_studio_left
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: settings_reset
     artifact-name: settings_reset

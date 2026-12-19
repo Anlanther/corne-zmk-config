@@ -19,14 +19,14 @@ If the folder is absent, follow this guide as written.
 
 ## Ground truth (read before editing)
 
-| File                          | What it is                                                                                                      |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `config/eyelash_corne.keymap` | **The** keymap. 3 layers: `default_layer` (Base), `utility_layer` (Utility), `number_layer` (Number).           |
-| `config/eyelash_corne.conf`   | Kconfig overrides for both halves.                                                                              |
-| `config/west.yml`             | Pulls the `eyelash_corne` shield module, a DYA-patched ZMK fork, and 5 helper modules.                          |
-| `build.yaml`                  | Only build targets: `eyelash_corne_right nice_view`, `eyelash_corne_left nice_view` (studio), `settings_reset`. |
-| `.github/workflows/build.yml` | Reusable upstream ZMK build workflow. Builds on every push.                                                     |
-| `README.md`                   | Human-facing layer diagrams — keep in sync with the keymap.                                                     |
+| File                          | What it is                                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `config/eyelash_corne.keymap` | **The** keymap. 3 layers: `default_layer` (Base), `utility_layer` (Utility), `number_layer` (Number).               |
+| `config/eyelash_corne.conf`   | Kconfig overrides for both halves.                                                                                  |
+| `config/west.yml`             | Pulls the `eyelash_corne` shield module, the DYA-patched ZMK 4.1 stack, Zephyr, and the DYA Studio feature modules. |
+| `build.yaml`                  | Only build targets: `eyelash_corne_right nice_view`, `eyelash_corne_left nice_view` (studio), `settings_reset`.     |
+| `.github/workflows/build.yml` | Reusable upstream ZMK build workflow. Builds on every push.                                                         |
+| `README.md`                   | Human-facing layer diagrams — keep in sync with the keymap.                                                         |
 
 ## How to use `docs/reference/`
 
@@ -60,6 +60,8 @@ Verify against the `config/` files; the docs describe the **default firmware**.
 | `settings_reset` | In shipped bundle                                                              | Present in `build.yaml` (target available if needed).                                                                                                                                                                            |
 | Encoder          | `&inc_dec_kp` with per-layer `sensor-bindings`                                 | `&rsr_vol` / `&rsr_trans` = `zmk,behavior-runtime-sensor-rotate` (volume on every layer).                                                                                                                                        |
 | Soft off         | `&soft_off` on a key, plus `EP_*` keys                                         | Combo `Q+S+Z` + `CONFIG_ZMK_PM_SOFT_OFF=y`; no `EP_*` keys.                                                                                                                                                                      |
+| Board target     | `nice_nano_v2` in local build commands                                         | `nice_nano//zmk` — the Zephyr hwmv2 board id from ZMK's `nice_nano.zmk.yml` (default revision `2.0.0` = nice!nano v2). Legacy `nice_nano_v2` is invalid on this ZMK 4.1 stack.                                                   |
+| RGB Kconfig      | `CONFIG_WS2812_STRIP=y` in older Zephyr configs                                | `CONFIG_LED_STRIP=y` — Zephyr 4.1 renamed `WS2812_STRIP` to `LED_STRIP` (undefined symbols abort Kconfig).                                                                                                                       |
 | Sofle notes      | Interspersed for comparison                                                    | Not applicable — ignore Sofle sections.                                                                                                                                                                                          |
 
 `docs/reference/index.md` and `build-and-flash.md` also link to `../docs/…` — those paths are upstream-relative, not part of this repo's `docs/` folder.
@@ -89,13 +91,16 @@ If a link is dead, fall back to zmk.dev.
    Newer firmware ties LED power to underglow; use `RGB_OFF` / `RGB_ON`.
    See `docs/reference/custom-behaviours.md`.
 10. **Mirror meaningful layout changes into `README.md` diagrams** and keep the header comment block of the keymap in sync with the bindings.
-11. **Don't bump `west.yml` revisions** unless the user asks — the ZMK fork is a DYA-Studio-patched `v0.3-branch+dya` and must match the shield module.
+11. **Don't bump `west.yml` revisions** unless the user asks — the ZMK fork is the DYA-Studio-patched `main+dya` (ZMK 4.1 stack) and must match the shield module.
 12. **`CONFIG_ZMK_USB_LOGGING=y` does not build on its own.**
     It selects Zephyr's `USB_UART_CONSOLE`, which needs a `zephyr,console` chosen node; neither the nice!nano board layer nor the eyelash_corne shield declares one.
     Either point the console at a CDC-ACM UART (see `config/eyelash_corne_left.overlay`) or leave logging off.
     It also cannot share the USB device with the `studio-rpc-usb-uart` snippet — one of them has to go.
 13. **ZMK only auto-applies a fixed overlay-name set from `config/`**: `<shield>_<board>.overlay`, `<shield>.overlay`, `<board>.overlay`, `default.overlay` (and the same for `.conf`).
     An arbitrarily named `config/foo.overlay` is silently ignored — so name debug overlays `<shield>.overlay` and scope them by shield.
+14. **Use hwmv2 board targets in `build.yaml`, not legacy board names.**
+    This ZMK 4.1 stack uses Zephyr hardware model v2; the nice!nano v2 target is `nice_nano//zmk`, and `nice_nano_v2` fails with `No board named 'nice_nano_v2' found`.
+    Verify any board/shield name against the checked-out ZMK board definition (`app/boards/**/*.zmk.yml` → `id:` / `revisions:`) rather than assuming old ZMK docs or `docs/reference/` names still work.
 
 ## Build / flash (for context, not to run)
 
@@ -108,7 +113,7 @@ Artifacts:
 | `eyelash_corne_studio_left` | left half (central, Studio enabled) |
 | `settings_reset`            | either half, only to re-pair        |
 
-Artifact names come from `build.yaml` (`artifact-name:`); a target that omits it falls back to `<shield>-<board>-zmk` and produces e.g. `…nice_view-nice_nano_v2-zmk.uf2`.
+Artifact names come from `build.yaml` (`artifact-name:`); a target that omits it falls back to `<shield>-<board>-zmk` (board target `nice_nano//zmk`, the hwmv2 name for nice!nano v2).
 
 Keymap-only changes need **only the left half** re-flashed (zephyr settings do not carry the keymap; the keymap is compiled into each image, so flash both if both changed — see `docs/reference/build-and-flash.md`).
 
