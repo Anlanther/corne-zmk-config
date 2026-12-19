@@ -1,6 +1,7 @@
 # Layer & Keymap Reference
 
-The Corne ships with **4 layers**. Names come from the shipped layer diagrams; a text transcription of every layer is in [Keymap diagrams](keymap-diagrams.md).
+The Corne ships with **4 layers**.
+Names come from the shipped layer diagrams; a text transcription of every layer is in [Keymap diagrams](keymap-diagrams.md).
 
 | Index | DTS node name   | Display name | Entered by                  |
 | ----- | --------------- | ------------ | --------------------------- |
@@ -44,7 +45,8 @@ The Corne ships with **4 layers**. Names come from the shipped layer diagrams; a
 };
 ```
 
-`display-name` is what the screen shows at the bottom (`LAYER0` in the photos is the default when no name is set). Keep `display-name` in sync if you rename a layer.
+`display-name` is what the screen shows at the bottom (`LAYER0` in the photos is the default when no name is set).
+Keep `display-name` in sync if you rename a layer.
 
 ## Layer 0 — QWERTY
 
@@ -64,7 +66,8 @@ The Corne ships with **4 layers**. Names come from the shipped layer diagrams; a
 
 Symbol-level names taken from the diagram: `&bt BT_CLR_ALL`, `&bt BT_SEL 0`, `&rgb_ug RGB_OFF|RGB_ON|RGB_EFF`, `&ext_power EP_OFF`, `&rgb_ug RGB_EFR|RGB_BRI|RGB_BRD|RGB_SPI`, `&kp HOME|END|PG_UP|PG_DN|INS`.
 
-> Newer firmware removed `EP_ON` and ties RGB power to the underglow state, so `EP_OFF` may be absent from your keymap. Harmless if present.
+> Newer firmware removed `EP_ON` and ties RGB power to the underglow state, so `EP_OFF` may be absent from your keymap.
+> Harmless if present.
 
 ## Layer 2 — SYMBOL
 
@@ -99,8 +102,10 @@ Common access pattern: hold Enter (`&lt 3 ENTER`) and press `Q` to send `F1`.
 | add hold-mod / tap-key        | `&mt <MOD> <KEY>` (e.g. `&mt LSHIFT A`)      |
 | add hold-layer / tap-key      | `&lt <index> <KEY>`                          |
 
-Look up any keycode name at <https://zmk.dev/docs/codes>. The names in the diagrams (`&kp EXCL`, `&kp AT`, `&kp HASH`) are the same names used in `.keymap`.
+Look up any keycode name at <https://zmk.dev/docs/codes>.
+The names in the diagrams (`&kp EXCL`, `&kp AT`, `&kp HASH`) are the same names used in `.keymap`.
 
 ## Sofle differences
 
-Sofle has 3 layers in the shipped diagrams (`layer0`, `layer1`, `layer2`), enters layer 1 from the **left** thumb and layer 2 from the **right** thumb, and has an extra `C_MUTE` key near the encoder. It has no `&td0` in the diagram; treat the Corne tables above as the reference implementation.
+Sofle has 3 layers in the shipped diagrams (`layer0`, `layer1`, `layer2`), enters layer 1 from the **left** thumb and layer 2 from the **right** thumb, and has an extra `C_MUTE` key near the encoder.
+It has no `&td0` in the diagram; treat the Corne tables above as the reference implementation.

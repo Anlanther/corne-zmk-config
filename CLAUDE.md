@@ -1,9 +1,7 @@
 # CLAUDE.md
 
-The project instructions live in [AGENTS.md](AGENTS.md). Read that file and follow
-it. It covers the repo layout, the ground-truth `config/` files, how to navigate
-`docs/reference/`, which reference docs are stale, and the editing rules for
-`config/eyelash_corne.keymap` / `config/eyelash_corne.conf`.
+The project instructions live in [AGENTS.md](AGENTS.md).
+Read that file and follow it.
+It covers the repo layout, the ground-truth `config/` files, how to navigate `docs/reference/`, which reference docs are stale, and the editing rules for `config/eyelash_corne.keymap` / `config/eyelash_corne.conf`.
 
-If a `docs/user-preference/` folder exists, read its `README.md` as well; it
-holds owner-specific working-style and typing/ergonomics preferences.
+If a `docs/user-preference/` folder exists, read its `README.md` as well; it holds owner-specific working-style and typing/ergonomics preferences.

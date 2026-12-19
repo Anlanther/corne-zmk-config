@@ -1,6 +1,7 @@
 # Troubleshooting for Developers
 
-Split into **build problems** (your change), **runtime problems** (firmware behaviour), and **hardware problems** (symptom → likely part). For the end-user-side behaviour (flashing, profiles, LEDs, display) see [End-user behaviour reference](user-reference.md).
+Split into **build problems** (your change), **runtime problems** (firmware behaviour), and **hardware problems** (symptom → likely part).
+For the end-user-side behaviour (flashing, profiles, LEDs, display) see [End-user behaviour reference](user-reference.md).
 
 ## Build problems
 
@@ -28,8 +29,10 @@ Split into **build problems** (your change), **runtime problems** (firmware beha
 
 ## "It works but feels wrong"
 
-- **Typing lag** — tap-dance (`&td0`) and hold-tap (`&lt`) add timing delays. If it's unacceptable, swap `&td0` for `&kp LSHFT` on layer 0 and keep Caps Lock at the end of a layer.
-- **Same key twice** — you edited both `corne_left.dts` and `corne_right.dts` while the keymap lives only in `corne.keymap` (which is built into both images). The keymap is the single source of truth.
+- **Typing lag** — tap-dance (`&td0`) and hold-tap (`&lt`) add timing delays.
+  If it's unacceptable, swap `&td0` for `&kp LSHFT` on layer 0 and keep Caps Lock at the end of a layer.
+- **Same key twice** — you edited both `corne_left.dts` and `corne_right.dts` while the keymap lives only in `corne.keymap` (which is built into both images).
+  The keymap is the single source of truth.
 - **Encoder jerks in the wrong direction** — swap the order of the two keycodes in `&inc_dec_kp A B`.
 - **Joystick cursor drifts** — expected on these sensors; you can raise `CONFIG_…_POINTING_…` dead-zone values or keep the joystick only on mouse layers.
 

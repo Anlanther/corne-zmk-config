@@ -1,10 +1,12 @@
 # Custom Behaviours
 
-The Corne config goes beyond plain ZMK by defining a few extra behaviours. All are declared in `config/corne.keymap` above the `keymap { … }` node.
+The Corne config goes beyond plain ZMK by defining a few extra behaviours.
+All are declared in `config/corne.keymap` above the `keymap { … }` node.
 
 ## `&td0` tap-dance
 
-Top-left alpha key. Defined as:
+Top-left alpha key.
+Defined as:
 
 ```dts
 / {
@@ -27,9 +29,13 @@ Behaviour on the default layer (layer 0):
 | hold       | `LSHIFT`   |
 | double-tap | `CAPSLOCK` |
 
-How it works: `tap-dance` sequences are the ordered list in `bindings`. Tap-dance with a hold-capable first entry passes through the first binding on each tap. To add more taps, add more `&kp …` entries to `bindings`. To make a _different_ key do this, copy the `td0` node as `td1` and reference `&td1` in the keymap — `#binding-cells` stays `<0>` because the key takes no parameter.
+How it works: `tap-dance` sequences are the ordered list in `bindings`.
+Tap-dance with a hold-capable first entry passes through the first binding on each tap.
+To add more taps, add more `&kp …` entries to `bindings`.
+To make a _different_ key do this, copy the `td0` node as `td1` and reference `&td1` in the keymap — `#binding-cells` stays `<0>` because the key takes no parameter.
 
-> Tap-dance adds a small timing delay to single taps (it waits for the tap window). If a key feels laggy, that's why — prefer `&mt`/`&lt` for shifted keys unless you actually need multi-tap.
+> Tap-dance adds a small timing delay to single taps (it waits for the tap window).
+> If a key feels laggy, that's why — prefer `&mt`/`&lt` for shifted keys unless you actually need multi-tap.
 
 ## Layer-tap thumb keys
 
@@ -38,7 +44,8 @@ How it works: `tap-dance` sequences are the ordered list in `bindings`. Tap-danc
 &lt 3 ENTER     // right thumb: tap = Enter, hold = layer 3
 ```
 
-`&lt <layer> <key>` is ZMK's `hold-tap` layer behaviour. The firmware configures a "balanced" flavour; the relevant knobs (in `corne.dtsi`/`corne_left.dts` under a `behaviors` node with `compatible = "zmk,behavior-hold-tap"`) are:
+`&lt <layer> <key>` is ZMK's `hold-tap` layer behaviour.
+The firmware configures a "balanced" flavour; the relevant knobs (in `corne.dtsi`/`corne_left.dts` under a `behaviors` node with `compatible = "zmk,behavior-hold-tap"`) are:
 
 | Property                | Effect                                                                                                     |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -77,11 +84,14 @@ The center cluster is a joystick sensor; its bindings emulate mouse movement:
 &mkp LCLK | RCLK | MCLK | MB4 | MB5                // clicks
 ```
 
-On layer 0 the same area maps to arrow keys and `&kp ENTER`, so the "joystick" is only a cursor on the upper layers. If you want acceleration/tuning, ZMK exposes `CONFIG_ZMK_POINTING_…` options (see [config options](config-options.md)).
+On layer 0 the same area maps to arrow keys and `&kp ENTER`, so the "joystick" is only a cursor on the upper layers.
+If you want acceleration/tuning, ZMK exposes `CONFIG_ZMK_POINTING_…` options (see [config options](config-options.md)).
 
 ## RGB power saving
 
-`&ext_power EP_ON` / `&ext_power EP_OFF` were the original way to cut LED power. **Newer firmware removed them and ties the LED supply to the underglow state**: `RGB_OFF` cuts the positive rail, `RGB_ON` restores it. If you are on the newer firmware, do not re-add `EP_*` — it's redundant and can only cause "battery drains" confusion.
+`&ext_power EP_ON` / `&ext_power EP_OFF` were the original way to cut LED power.
+**Newer firmware removed them and ties the LED supply to the underglow state**: `RGB_OFF` cuts the positive rail, `RGB_ON` restores it.
+If you are on the newer firmware, do not re-add `EP_*` — it's redundant and can only cause "battery drains" confusion.
 
 Per-LED current is ~15 mA, so a 30-key half with all LEDs on draws ~450 mA — avoid leaving the underglow on for battery builds.
 
@@ -102,7 +112,8 @@ Example — a "hold Shift for 200 ms after a tap" style combo using ZMK's `mod-m
 };
 ```
 
-Then use `&esc_rshift` in a keymap. Rules:
+Then use `&esc_rshift` in a keymap.
+Rules:
 
 - `#binding-cells` must equal the number of parameters the keycode supplies (0 for a no-arg behaviour).
 - Put all behaviour nodes before `keymap { … }`.

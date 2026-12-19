@@ -2,9 +2,11 @@
 
 Technical reference for anyone (human or agent) editing the **Corne** firmware or configuration repository (keymap, behaviours, config, build/flashing).
 
-> **Scope:** Corne (MX and low-profile, with and without dongle). Sofle is nearly identical at the ZMK level; differences are called out where they matter.
->
-> **Self-contained:** every document in this folder works on its own. There are no links outside this directory except public web URLs. You can copy the whole folder into any repository and use it as-is.
+> **Scope:** Corne (MX and low-profile, with and without dongle).
+> Sofle is nearly identical at the ZMK level; differences are called out where they matter.
+> **Self-contained:** every document in this folder works on its own.
+> There are no links outside this directory except public web URLs.
+> You can copy the whole folder into any repository and use it as-is.
 
 ## Contents
 
@@ -22,9 +24,12 @@ Technical reference for anyone (human or agent) editing the **Corne** firmware o
 
 ## Quick facts
 
-- **MCU:** nice!nano-class board (`52840micro`, nRF52840). 4.2 V Li-ion battery.
+- **MCU:** nice!nano-class board (`52840micro`, nRF52840).
+  4.2 V Li-ion battery.
 - **Battery:** new Corne = 1500 mAh 504060, connector PH2.0.
-- **Main half:** **left** (central). Right is the peripheral. All keycodes pass through the left half.
+- **Main half:** **left** (central).
+  Right is the peripheral.
+  All keycodes pass through the left half.
 - **Firmware repositories** (pick the one matching your hardware):
   - Ink-screen Corne: <https://github.com/a741725193/zmk-new_corne>
   - OLED Corne: <https://github.com/a741725193/zmk-corne-oled>

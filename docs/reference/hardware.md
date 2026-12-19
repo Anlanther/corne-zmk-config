@@ -12,7 +12,8 @@
 | Battery (new Corne)             | 1500 mAh, 504060 Li-ion, PH2.0 connector                        |
 | Battery (Sofle, for comparison) | 2000 mAh, 505060                                                |
 
-The battery has an on-board protection circuit and stops charging when full. The keyboard runs fine from any phone charger (5 V) via the USB-C port.
+The battery has an on-board protection circuit and stops charging when full.
+The keyboard runs fine from any phone charger (5 V) via the USB-C port.
 
 ## Matrix definitions
 
@@ -35,7 +36,8 @@ For the Corne those files are `corne.dtsi`, `corne_left.dts`, `corne_right.dts`;
 | Left  | `P0.29` |
 | Right | `P1.13` |
 
-The Sofle has **no** spare GPIO (space constrained). On the Corne there is a pad for this pin below the controller; expansion pads on the back of the PCB are labelled in silkscreen (power, extra IO).
+The Sofle has **no** spare GPIO (space constrained).
+On the Corne there is a pad for this pin below the controller; expansion pads on the back of the PCB are labelled in silkscreen (power, extra IO).
 
 ## Switches & physical parts
 
@@ -51,7 +53,8 @@ The Sofle has **no** spare GPIO (space constrained). On the Corne there is a pad
 | Feet                                   | `10×2` mm rubber pads                               |
 | Switch sockets                         | hot-swap (Kailh-style); Choc sockets on low-profile |
 
-Battery switch direction on the Corne: both halves **slide down = on**. On the low-profile Sofle it is **towards the outside of the keyboard = on**.
+Battery switch direction on the Corne: both halves **slide down = on**.
+On the low-profile Sofle it is **towards the outside of the keyboard = on**.
 
 ## LEDs
 
@@ -71,7 +74,8 @@ An EC11-style encoder is wired as a `sensor` binding on the left half:
 sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
 ```
 
-(The shipped schematic label is `sinc_dec_kp` in the diagrams; the ZMK behaviour is `&inc_dec_kp`.) Layer 0 rotates volume, other layers scroll the wheel via a separate `&msc`/scroll binding — see [Custom behaviours](custom-behaviours.md#rotary-encoder).
+(The shipped schematic label is `sinc_dec_kp` in the diagrams; the ZMK behaviour is `&inc_dec_kp`.)
+Layer 0 rotates volume, other layers scroll the wheel via a separate `&msc`/scroll binding — see [Custom behaviours](custom-behaviours.md#rotary-encoder).
 
 ## Screen
 
@@ -80,4 +84,6 @@ Two display variants exist:
 - **OLED** (`nice_oled` shield) — older Corne-OLED builds.
 - **Nice View** (`nice_view`) — new Corne and dongle builds.
 
-The `.dts` files contain the `&zephyr_io_spi1` / `&nice_view_spi` style display node. Display on/off is controlled by `CONFIG_ZMK_DISPLAY` (see [Config options](config-options.md)), and widgets come from `zmk-nice-oled` / `zmk-nice-view` modules plus custom widget code (`lvgl`). The screen's icons are documented in [End-user behaviour reference](user-reference.md#display-and-receiver-half).
+The `.dts` files contain the `&zephyr_io_spi1` / `&nice_view_spi` style display node.
+Display on/off is controlled by `CONFIG_ZMK_DISPLAY` (see [Config options](config-options.md)), and widgets come from `zmk-nice-oled` / `zmk-nice-view` modules plus custom widget code (`lvgl`).
+The screen's icons are documented in [End-user behaviour reference](user-reference.md#display-and-receiver-half).

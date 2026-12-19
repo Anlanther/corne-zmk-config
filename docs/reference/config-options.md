@@ -1,8 +1,11 @@
 # Config Options
 
-ZMK Kconfig settings live in `config/corne.conf` (both halves), `config/corne_left.conf` (central only), and `config/corne_right.conf` (peripheral only). Each half is a separate firmware image, so a setting that must be identical must go in `corne.conf` or in **both** side files.
+ZMK Kconfig settings live in `config/corne.conf` (both halves), `config/corne_left.conf` (central only), and `config/corne_right.conf` (peripheral only).
+Each half is a separate firmware image, so a setting that must be identical must go in `corne.conf` or in **both** side files.
 
-> Rule from the manual: **don't change a parameter you don't understand.** Several settings are chained (e.g. Studio needs a large enough endpoint buffer, and RGB needs its own driver) and one wrong value can fail the build or brick Bluetooth behaviour. Change one at a time and rebuild.
+> Rule from the manual: **don't change a parameter you don't understand.**
+> Several settings are chained (e.g. Studio needs a large enough endpoint buffer, and RGB needs its own driver) and one wrong value can fail the build or brick Bluetooth behaviour.
+> Change one at a time and rebuild.
 
 ## Common settings
 
@@ -44,7 +47,8 @@ Disabling sleep avoids many "keyboard won't reconnect after idle" complaints fro
 | `CONFIG_ZMK_RGB_UNDERGLOW_AUTO_OFF_USB` | Turn LEDs off while on USB |
 | `CONFIG_ZMK_RGB_UNDERGLOW_EXT_POWER` | Tie the LED rail to the `ext_power` behaviour |
 
-The shipped builds auto-cut the LED rail when RGB is off, so `CONFIG_ZMK_RGB_UNDERGLOW_EXT_POWER=y` plus `RGB_OFF` is the battery-saving combination. See [custom behaviours → RGB power saving](custom-behaviours.md#rgb-power-saving).
+The shipped builds auto-cut the LED rail when RGB is off, so `CONFIG_ZMK_RGB_UNDERGLOW_EXT_POWER=y` plus `RGB_OFF` is the battery-saving combination.
+See [custom behaviours → RGB power saving](custom-behaviours.md#rgb-power-saving).
 
 ## Bluetooth
 

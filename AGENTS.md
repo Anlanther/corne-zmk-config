@@ -5,20 +5,17 @@ Claude/Copilot tooling reads this same file via the `CLAUDE.md` / `.github/copil
 
 ## What this repo is
 
-A ZMK **user config** repo (not ZMK itself) for an **Eyelash Peripherals Corne**
-(`eyelash_corne` shield) — 48 keys, 5-row matrix, nice!nano v2 ×2, nice!view displays.
+A ZMK **user config** repo (not ZMK itself) for an **Eyelash Peripherals Corne** (`eyelash_corne` shield) — 48 keys, 5-row matrix, nice!nano v2 ×2, nice!view displays.
 
-> **Not a foostan Corne.** `corne_left` / `corne_right` shields are wrong here.
+> **Not a foostan Corne.**
+> `corne_left` / `corne_right` shields are wrong here.
 > Always use `eyelash_corne_left` / `eyelash_corne_right`.
 
 ## User preferences (optional)
 
-If a `docs/user-preference/` folder exists, read
-`docs/user-preference/README.md` first. It holds owner-specific working-style and typing/ergonomics preferences
-that take priority over the general defaults in this file, plus
-`qmk-reference.md` — a record-only QMK layout from a different keyboard whose key
-bindings must not be followed. If the folder is absent, follow this guide as
-written.
+If a `docs/user-preference/` folder exists, read `docs/user-preference/README.md` first.
+It holds owner-specific working-style and typing/ergonomics preferences that take priority over the general defaults in this file, plus `qmk-reference.md` — a record-only QMK layout from a different keyboard whose key bindings must not be followed.
+If the folder is absent, follow this guide as written.
 
 ## Ground truth (read before editing)
 
@@ -33,9 +30,9 @@ written.
 
 ## How to use `docs/reference/`
 
-`docs/reference/` describes the **shipped/default** Corne config and general ZMK
-guidance. It is **reference, not truth for this repo** — several files don't match
-the custom build. Do not treat it as the current keymap.
+`docs/reference/` describes the **shipped/default** Corne config and general ZMK guidance.
+It is **reference, not truth for this repo** — several files don't match the custom build.
+Do not treat it as the current keymap.
 
 Pick the file by task, don't read them all:
 
@@ -57,7 +54,7 @@ Verify against the `config/` files; the docs describe the **default firmware**.
 | ---------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Layers           | 4 layers: `default_layer`, `lower_layer`, `raise_layer`, `layer_3` (`FW`/`FN`) | **3 layers**: `default_layer`, `utility_layer`, `number_layer`. No `layer_3`.                                                                                                                                                    |
 | Display names    | `QWERTY` / `NUMBER` / `SYMBOL` / `FN`                                          | `Base` / `Utility` / `Number`                                                                                                                                                                                                    |
-| Tap-dance `&td0` | Top-left key tap-dance (Shift / Caps)                                          | **Not used.** `&hm` home-mods + `&thumb_lt` layer-taps; the rightmost right thumb is `&thumb_lt 2 BSLH` (tap `\`, hold Number).                                                                                                  |
+| Tap-dance `&td0` | Top-left key tap-dance (Shift / Caps)                                          | **Not used.** `&hm` / `&hm_right` home-mods + `&thumb_lt` layer-taps; the rightmost right thumb is `&thumb_lt 2 BSLH` (tap `\`, hold Number).                                                                                    |
 | Mouse / joystick | Center cluster is a pointer sensor, `&mmv`/`&mkp`                              | Thumb stick is **5 matrix keys** in a cross (up `6`, left `19`, click `20`, right `21`, down `35`), bound to macOS shortcuts on Base only, transparent on other layers. `CONFIG_ZMK_POINTING=y` is set but no pointing bindings. |
 | Files            | `corne.keymap`, `corne.conf`, `corne.dtsi`, `corne_left.dts` …                 | `eyelash_corne.keymap`, `eyelash_corne.conf`. Shield DTS lives in the `eyelash_corne` module, not in this repo.                                                                                                                  |
 | `settings_reset` | In shipped bundle                                                              | Present in `build.yaml` (target available if needed).                                                                                                                                                                            |
@@ -65,56 +62,45 @@ Verify against the `config/` files; the docs describe the **default firmware**.
 | Soft off         | `&soft_off` on a key, plus `EP_*` keys                                         | Combo `Q+S+Z` + `CONFIG_ZMK_PM_SOFT_OFF=y`; no `EP_*` keys.                                                                                                                                                                      |
 | Sofle notes      | Interspersed for comparison                                                    | Not applicable — ignore Sofle sections.                                                                                                                                                                                          |
 
-`docs/reference/index.md` and `build-and-flash.md` also link to `../docs/…` —
-those paths are upstream-relative, not part of this repo's `docs/` folder. If a
-link is dead, fall back to zmk.dev.
+`docs/reference/index.md` and `build-and-flash.md` also link to `../docs/…` — those paths are upstream-relative, not part of this repo's `docs/` folder.
+If a link is dead, fall back to zmk.dev.
 
 ## Rules for editing this repo
 
-1. **The keymap is the single source of truth.** Edit `config/eyelash_corne.keymap`
-   only. Do **not** edit `corne_left.dts` / `corne_right.dts` equivalents for key
-   changes — the shield's DTS comes from the upstream module via `west.yml`.
-2. **Binding order matters.** Bindings are positional per the shield's matrix
-   transform (commented at the top of the keymap: left hand `0 1 2 3 4 5 13 14 15 16 17 18 22 23 24 29 30 31`,
-   right hand `7 8 9 10 11 12 19 20 21 25 26 27 28 32`, thumbs `33 34 35 36 37 38`).
+1. **The keymap is the single source of truth.**
+   Edit `config/eyelash_corne.keymap` only.
+   Do **not** edit `corne_left.dts` / `corne_right.dts` equivalents for key changes — the shield's DTS comes from the upstream module via `west.yml`.
+2. **Binding order matters.**
+   Bindings are positional per the shield's matrix transform (commented at the top of the keymap: left hand `0 1 2 3 4 5 13 14 15 16 17 18 22 23 24 29 30 31`, right hand `7 8 9 10 11 12 19 20 21 25 26 27 28 32`, thumbs `33 34 35 36 37 38`).
    Keep the row layout in the file visually aligned — it is how humans read the map.
-3. **Every layer must have the same number of `bindings` entries**, matching the
-   matrix. `&trans` inherits from the layer below; `&none` is dead.
+3. **Every layer must have the same number of `bindings` entries**, matching the matrix.
+   `&trans` inherits from the layer below; `&none` is dead.
 4. **Behaviours, combos and macros go before `keymap { … }`** in the same file.
    `#binding-cells` must equal the number of parameters passed.
-5. **Layer indexes in `&mo` / `&thumb_lt N` are positional** (0 = first node in
-   `keymap { }`). Recheck them after adding/removing/reordering a layer.
-6. **`&mo` vs `&thumb_lt`**: this repo defines local hold-tap behaviours
-   (`home_mods`, `thumb_lt`, `thumb_lt_own`) with `balanced` +
-   `hold-trigger-on-release` + `hold-trigger-key-positions` — see
-   `docs/user-preference/typing-profile.md` when that folder exists. Prefer
-   reusing them over bare `&lt` / `&mt`, and note that `home_mods` maps to `&kp`
-   on hold, so use `&hm <MOD> <KEY>` (e.g. `&hm LSHFT A`).
+5. **Layer indexes in `&mo` / `&thumb_lt N` are positional** (0 = first node in `keymap { }`).
+   Recheck them after adding/removing/reordering a layer.
+6. **`&mo` vs `&thumb_lt`**: this repo defines local hold-tap behaviours (`home_mods`, `home_mods_right`, `thumb_lt`, `thumb_lt_own`) with `balanced` + `hold-trigger-on-release` + `hold-trigger-key-positions` — see `docs/user-preference/typing-profile.md` when that folder exists.
+   Prefer reusing them over bare `&lt` / `&mt`, and note that the home-mod behaviours map to `&kp` on hold: use `&hm <MOD> <KEY>` on the left hand/thumbs (e.g. `&hm LSHFT A`) and `&hm_right <MOD> <KEY>` on the right hand (e.g. `&hm_right RGUI J`).
 7. **`CONFIG_*` changes go in `config/eyelash_corne.conf`**, not into shield DTS.
    The conf applies to both halves; split-only settings need the shield's per-half conf.
-8. **Don't rename** `eyelash_corne.keymap` / `eyelash_corne.conf`; the name must
-   match the shield. Don't switch `build.yaml` to `corne_*` shields.
-9. **Never re-add `&ext_power EP_*`**. Newer firmware ties LED power to underglow;
-   use `RGB_OFF` / `RGB_ON`. See `docs/reference/custom-behaviours.md`.
-10. **Mirror meaningful layout changes into `README.md` diagrams** and keep the
-    header comment block of the keymap in sync with the bindings.
-11. **Don't bump `west.yml` revisions** unless the user asks — the ZMK fork is a
-    DYA-Studio-patched `v0.3-branch+dya` and must match the shield module.
-12. **`CONFIG_ZMK_USB_LOGGING=y` does not build on its own.** It selects Zephyr's
-    `USB_UART_CONSOLE`, which needs a `zephyr,console` chosen node; neither the
-    nice!nano board layer nor the eyelash_corne shield declares one. Either point
-    the console at a CDC-ACM UART (see `config/eyelash_corne_left.overlay`) or
-    leave logging off. It also cannot share the USB device with the
-    `studio-rpc-usb-uart` snippet — one of them has to go.
-13. **ZMK only auto-applies a fixed overlay-name set from `config/`**:
-    `<shield>_<board>.overlay`, `<shield>.overlay`, `<board>.overlay`,
-    `default.overlay` (and the same for `.conf`). An arbitrarily named
-    `config/foo.overlay` is silently ignored — so name debug overlays
-    `<shield>.overlay` and scope them by shield.
+8. **Don't rename** `eyelash_corne.keymap` / `eyelash_corne.conf`; the name must match the shield.
+   Don't switch `build.yaml` to `corne_*` shields.
+9. **Never re-add `&ext_power EP_*`**.
+   Newer firmware ties LED power to underglow; use `RGB_OFF` / `RGB_ON`.
+   See `docs/reference/custom-behaviours.md`.
+10. **Mirror meaningful layout changes into `README.md` diagrams** and keep the header comment block of the keymap in sync with the bindings.
+11. **Don't bump `west.yml` revisions** unless the user asks — the ZMK fork is a DYA-Studio-patched `v0.3-branch+dya` and must match the shield module.
+12. **`CONFIG_ZMK_USB_LOGGING=y` does not build on its own.**
+    It selects Zephyr's `USB_UART_CONSOLE`, which needs a `zephyr,console` chosen node; neither the nice!nano board layer nor the eyelash_corne shield declares one.
+    Either point the console at a CDC-ACM UART (see `config/eyelash_corne_left.overlay`) or leave logging off.
+    It also cannot share the USB device with the `studio-rpc-usb-uart` snippet — one of them has to go.
+13. **ZMK only auto-applies a fixed overlay-name set from `config/`**: `<shield>_<board>.overlay`, `<shield>.overlay`, `<board>.overlay`, `default.overlay` (and the same for `.conf`).
+    An arbitrarily named `config/foo.overlay` is silently ignored — so name debug overlays `<shield>.overlay` and scope them by shield.
 
 ## Build / flash (for context, not to run)
 
-Firmware is built by GitHub Actions on push. Artifacts:
+Firmware is built by GitHub Actions on push.
+Artifacts:
 
 | Artifact                    | Flash to                            |
 | --------------------------- | ----------------------------------- |
@@ -122,20 +108,14 @@ Firmware is built by GitHub Actions on push. Artifacts:
 | `eyelash_corne_studio_left` | left half (central, Studio enabled) |
 | `settings_reset`            | either half, only to re-pair        |
 
-Artifact names come from `build.yaml` (`artifact-name:`); a target that omits it
-falls back to `<shield>-<board>-zmk` and produces e.g. `…nice_view-nice_nano_v2-zmk.uf2`.
+Artifact names come from `build.yaml` (`artifact-name:`); a target that omits it falls back to `<shield>-<board>-zmk` and produces e.g. `…nice_view-nice_nano_v2-zmk.uf2`.
 
-Keymap-only changes need **only the left half** re-flashed (zephyr settings do not
-carry the keymap; the keymap is compiled into each image, so flash both if both
-changed — see `docs/reference/build-and-flash.md`).
+Keymap-only changes need **only the left half** re-flashed (zephyr settings do not carry the keymap; the keymap is compiled into each image, so flash both if both changed — see `docs/reference/build-and-flash.md`).
 
 ## Before you finish
 
 - Re-read the edited layer and count `bindings` entries against the header comment.
-- Check that any `&behaviour` you added is defined above `keymap { }` and its
-  `#binding-cells` match.
+- Check that any `&behaviour` you added is defined above `keymap { }` and its `#binding-cells` match.
 - If you changed a layer's intent, update `README.md` and the keymap header comment.
-- When `docs/user-preference/` exists, also satisfy the checks in its `README.md`
-  and `typing-profile.md`.
-- Don't attempt `west build` locally unless the user asks — the toolchain and
-  module revisions are pinned by CI.
+- When `docs/user-preference/` exists, also satisfy the checks in its `README.md` and `typing-profile.md`.
+- Don't attempt `west build` locally unless the user asks — the toolchain and module revisions are pinned by CI.

@@ -1,15 +1,18 @@
 # Keymap Diagrams (transcribed)
 
-Text version of the shipped layer pictures. The originals were screenshots from the keymap editor; this transcription is what you should rely on if the images aren't available (and works standalone when this folder is copied elsewhere).
+Text version of the shipped layer pictures.
+The originals were screenshots from the keymap editor; this transcription is what you should rely on if the images aren't available (and works standalone when this folder is copied elsewhere).
 
-Corne: 4 layers. Sofle: 3 layers (covered at the end).
+Corne: 4 layers.
+Sofle: 3 layers (covered at the end).
 
 ## How to read the notation
 
 - Each key shows its binding: `&kp W`, `&mo 1`, `&lt 3 SPACE`, `&bt BT_SEL 1`, `&rgb_ug RGB_ON`.
 - `&trans` — transparent: behaves as on the layer below.
 - `&none` — outputs nothing.
-- The "Sensor bindings" block in the corner of each picture is the **rotary encoder**. On layer 0 it is volume; on the other layers it scrolls the wheel.
+- The "Sensor bindings" block in the corner of each picture is the **rotary encoder**.
+  On layer 0 it is volume; on the other layers it scrolls the wheel.
 
 ## Corne — layer 0 · `default_layer` · QWERTY
 
@@ -69,7 +72,8 @@ L: trans  F1   F2   F3   F4   F5             F6   F7   F8   F9   F10  F11
 
 ## Sofle — 3 layers
 
-- **Layer 0** (`LAYER0`): number row + QWERTY, `ESC`, `TAB`, `CAPS`, `C_MUTE`, arrows in the middle, `LALT`, `LGUI`. Left thumb `&mo 1`, right thumb `&mo 2`.
+- **Layer 0** (`LAYER0`): number row + QWERTY, `ESC`, `TAB`, `CAPS`, `C_MUTE`, arrows in the middle, `LALT`, `LGUI`.
+  Left thumb `&mo 1`, right thumb `&mo 2`.
 - **Layer 1**: `F1`–`F12`, `LCLK`/`MCLK`/`RCLK`/`MB4`/`MB5`, `PG_UP`/`PG_DN`/`HOME`/`END`/`INS`, arrows, RGB controls, `-`/`=`, `[`/`]`, `C_MUTE`; encoder scrolls the wheel.
 - **Layer 2**: `&bt BT_SEL 0`…`&bt BT_SEL 4`, `&bt BT_CLR`, `&bt BT_CLR_ALL`, `&out OUT_USB`/`OUT_BLE`, `&sys_reset`, `&soft_off`, `&bootloader`, `F6`–`F12`, mouse move/clicks, `{`/`}`, `+`/`-`, `~`.
 

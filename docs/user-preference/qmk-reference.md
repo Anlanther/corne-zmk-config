@@ -1,18 +1,14 @@
 # ZSA Voyager — QMK reference
 
-> **Record only — do not follow these key bindings.** This file documents a
-> different keyboard (a ZSA Voyager running QMK/Oryx) and is kept only to record
-> the owner's Voyager layout. The authoritative keymap for this repo is
-> `config/eyelash_corne.keymap`; never copy bindings, layers, or keycodes from
-> this file into the Corne ZMK config. If the owner asks you to approximate
-> something from it, translate the intent deliberately rather than mirroring it.
+> **Record only — do not follow these key bindings.**
+> This file documents a different keyboard (a ZSA Voyager running QMK/Oryx) and is kept only to record the owner's Voyager layout.
+> The authoritative keymap for this repo is `config/eyelash_corne.keymap`; never copy bindings, layers, or keycodes from this file into the Corne ZMK config.
+> If the owner asks you to approximate something from it, translate the intent deliberately rather than mirroring it.
 
 QMK translation of the ZSA Oryx layout
 <https://configure.zsa.io/voyager/layouts/EmXGb/latest/0>.
-Data was read from the Oryx GraphQL API (`https://oryx.zsa.io/graphql`,
-revision `AzXBeZ`) on 2026-11-24.
-This is a documentary reference for the Voyager layout on the ZSA Oryx
-platform; it is unrelated to the Eyelash Corne ZMK config in `config/`.
+Data was read from the Oryx GraphQL API (`https://oryx.zsa.io/graphql`, revision `AzXBeZ`) on 2026-11-24.
+This is a documentary reference for the Voyager layout on the ZSA Oryx platform; it is unrelated to the Eyelash Corne ZMK config in `config/`.
 
 ## Metadata
 
@@ -33,8 +29,7 @@ platform; it is unrelated to the Eyelash Corne ZMK config in `config/`.
 
 ## Global configuration
 
-The Oryx revision-level `config` object is the only global configuration
-besides the layer contents:
+The Oryx revision-level `config` object is the only global configuration besides the layer contents:
 
 ```json
 {
@@ -43,12 +38,11 @@ besides the layer contents:
 }
 ```
 
-- `autoshiftTimeout: 50` — Oryx stores a 50 ms auto-shift timeout. No
-  auto-shift key is used in any layer, so this has no visible effect.
+- `autoshiftTimeout: 50` — Oryx stores a 50 ms auto-shift timeout.
+  No auto-shift key is used in any layer, so this has no visible effect.
 - `disabledAnimations: []` — every RGB animation is enabled.
 
-No `RGB_*`, tapping-term, hold-tap, or other `rules.mk`/`config.h` overrides
-are stored in the layout; shipping Voyager defaults apply.
+No `RGB_*`, tapping-term, hold-tap, or other `rules.mk`/`config.h` overrides are stored in the layout; shipping Voyager defaults apply.
 
 ## How Oryx keys map to QMK
 
@@ -65,12 +59,10 @@ are stored in the layout; shipping Voyager defaults apply.
 | `RGB` with a colour                     | Oryx/Voyager fixed-colour underglow key (colour stored in `tap.color`) |
 
 Index convention: **Oryx key index _i_ is QMK key `kNN` with `NN = i`**.
-The `LAYOUT` argument order differs (QMK interleaves the halves row by row);
-the appendix lists the bindings in the real `LAYOUT_voyager(...)` order.
+The `LAYOUT` argument order differs (QMK interleaves the halves row by row); the appendix lists the bindings in the real `LAYOUT_voyager(...)` order.
 
 Diagram legend: first line = tap action, second line = hold / double-tap.
-`—` = transparent (inherit from lower layer), `L1`/`L2`/`L3` = layer hold,
-`2x …` = on double tap, `⌃` Ctrl, `⇧` Shift, `⌥` Alt, `⌘` Cmd.
+`—` = transparent (inherit from lower layer), `L1`/`L2`/`L3` = layer hold, `2x …` = on double tap, `⌃` Ctrl, `⇧` Shift, `⌥` Alt, `⌘` Cmd.
 
 ## Layer 0 — Base
 
@@ -183,9 +175,8 @@ Notable bindings on this layer:
 
 ### Home-row mods
 
-The four home keys of each hand are mod-taps (tap a letter, hold a
-modifier). They are symmetric and _not_ the usual “same mod on both hands”
-arrangement — the right hand uses the right-side modifiers:
+The four home keys of each hand are mod-taps (tap a letter, hold a modifier).
+They are symmetric and _not_ the usual “same mod on both hands” arrangement — the right hand uses the right-side modifiers:
 
 | Position  | Left hand      | Right hand        |
 | --------- | -------------- | ----------------- |
@@ -213,8 +204,7 @@ arrangement — the right hand uses the right-side modifiers:
 
 ### Custom-labelled keys (macOS shortcuts)
 
-These keys carry an Oryx `customLabel`; the tap code/modifier is the actual
-keycode that is sent.
+These keys carry an Oryx `customLabel`; the tap code/modifier is the actual keycode that is sent.
 
 | Key   | Layer  | Label    | Sends                                       |
 | ----- | ------ | -------- | ------------------------------------------- |
@@ -227,12 +217,10 @@ keycode that is sent.
 
 ### RGB / colour keys (Colours layer)
 
-The Voyager uses its RGB matrix. The `RGB` keys with a colour are Oryx
-“RGB colour” keys; the hex value is in the key data. `RGB_SLD` and
-`TOGGLE_LAYER_COLOR` are ZSA/Voyager-specific keycodes (see
-`keyboards/zsa/voyager`); `RGB_MODE_FORWARD` is Oryx's name for QMK
-`RGB_MOD`. `RGB_TOG`, `RGB_VAI/VAD`, `RGB_HUI/HUD` and `RGB_SAI/SAD` are
-standard QMK keycodes.
+The Voyager uses its RGB matrix.
+The `RGB` keys with a colour are Oryx “RGB colour” keys; the hex value is in the key data.
+`RGB_SLD` and `TOGGLE_LAYER_COLOR` are ZSA/Voyager-specific keycodes (see `keyboards/zsa/voyager`); `RGB_MODE_FORWARD` is Oryx's name for QMK `RGB_MOD`.
+`RGB_TOG`, `RGB_VAI/VAD`, `RGB_HUI/HUD` and `RGB_SAI/SAD` are standard QMK keycodes.
 
 | Key   | Binding              | Colour  |
 | ----- | -------------------- | ------- |
@@ -254,13 +242,9 @@ standard QMK keycodes.
 
 ## Appendix — equivalent QMK bindings in `LAYOUT_voyager` order
 
-Arguments below follow the real QMK `LAYOUT` order (row-interleaved, see
-`keyboards/zsa/voyager/keyboard.json`), using Oryx index → QMK `kNN`.
-Oryx `MAC_MISSION_CONTROL` is written as `KC_MISSION_CONTROL` and
-`RGB_MODE_FORWARD` as `RGB_MOD`. Keys marked `TD(...)` need the tap dances
-declared first; `TOGGLE_LAYER_COLOR` and `RGB_SLD` are ZSA custom keycodes,
-and the Oryx `RGB` colour keys have no stock-QMK keycode (the colour is
-shown in a comment).
+Arguments below follow the real QMK `LAYOUT` order (row-interleaved, see `keyboards/zsa/voyager/keyboard.json`), using Oryx index → QMK `kNN`.
+Oryx `MAC_MISSION_CONTROL` is written as `KC_MISSION_CONTROL` and `RGB_MODE_FORWARD` as `RGB_MOD`.
+Keys marked `TD(...)` need the tap dances declared first; `TOGGLE_LAYER_COLOR` and `RGB_SLD` are ZSA custom keycodes, and the Oryx `RGB` colour keys have no stock-QMK keycode (the colour is shown in a comment).
 
 ```c
 enum layers { _BASE, _SECOND, _NEUTRAL, _COLOURS };
