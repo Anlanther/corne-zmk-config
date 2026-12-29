@@ -73,6 +73,18 @@
 / {
     behaviors {
         /*
+         * Required by the shield module's behavior_studio_adv.c: it unconditionally
+         * defines the driver for DT_INST(0, eyelash_behavior_studio_adv), so a node
+         * with this compatible must exist in the build. Bind it to a key to renew
+         * the 60s Studio BLE advertising window.
+         */
+        studio_adv: studio_adv {
+            compatible = "eyelash,behavior-studio-adv";
+            #binding-cells = <0>;
+            display-name = "Studio BLE 60s";
+        };
+
+        /*
          * balanced + hold-trigger-on-release: the hold only wins if the interrupting
          * key is still held when the home key is released. A quick tap stays a tap
          * even during a cross-hand roll, which is what hold-preferred got wrong: any
