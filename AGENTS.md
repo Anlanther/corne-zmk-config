@@ -19,14 +19,15 @@ If the folder is absent, follow this guide as written.
 
 ## Ground truth (read before editing)
 
-| File                          | What it is                                                                                                          |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `config/eyelash_corne.keymap` | **The** keymap. 3 layers: `default_layer` (Base), `utility_layer` (Utility), `number_layer` (Number).               |
-| `config/eyelash_corne.conf`   | Kconfig overrides for both halves.                                                                                  |
-| `config/west.yml`             | Pulls the `eyelash_corne` shield module, the DYA-patched ZMK 4.1 stack, Zephyr, and the DYA Studio feature modules. |
-| `build.yaml`                  | Only build targets: `eyelash_corne_right nice_view`, `eyelash_corne_left nice_view` (studio), `settings_reset`.     |
-| `.github/workflows/build.yml` | Reusable upstream ZMK build workflow. Builds on every push.                                                         |
-| `README.md`                   | Human-facing layer diagrams — keep in sync with the keymap.                                                         |
+| File                          | What it is                                                                                                             |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `config/eyelash_corne.keymap` | **The** keymap. 3 layers: `default_layer` (Base), `utility_layer` (Utility), `number_layer` (Number).                  |
+| `config/eyelash_corne.conf`   | Kconfig overrides for both halves.                                                                                     |
+| `config/west.yml`             | Pulls the `eyelash_corne` shield module, the DYA-patched ZMK 4.1 stack, Zephyr, and the DYA Studio feature modules.    |
+| `build.yaml`                  | Only build targets: `eyelash_corne_right nice_view`, `eyelash_corne_left nice_view` (studio), `settings_reset`.        |
+| `.github/workflows/build.yml` | Layer check (`scripts/check_layers.py`) plus the reusable upstream ZMK build workflow. Runs on every push.             |
+| `README.md`                   | Human-facing layer diagrams — keep in sync with the keymap; `scripts/check_layers.py` enforces it.                     |
+| `scripts/check_layers.py`     | Diffs the README diagrams against the keymap: 48 bindings per layer, cell-by-cell, plus reachability. Exit 1 on drift. |
 
 ## How to use `docs/reference/`
 
@@ -119,6 +120,7 @@ Keymap-only changes need **only the left half** re-flashed (zephyr settings do n
 
 ## Before you finish
 
+- Run `python3 scripts/check_layers.py` — it must exit 0 (README diagrams match the keymap).
 - Re-read the edited layer and count `bindings` entries against the header comment.
 - Check that any `&behaviour` you added is defined above `keymap { }` and its `#binding-cells` match.
 - If you changed a layer's intent, update `README.md` and the keymap header comment.

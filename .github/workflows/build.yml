@@ -2,5 +2,14 @@ name: Build ZMK firmware
 on: [push, pull_request, workflow_dispatch]
 
 jobs:
+  layers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: python3 scripts/check_layers.py
+
   build:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3.0
